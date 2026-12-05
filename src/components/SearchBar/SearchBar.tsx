@@ -1,4 +1,3 @@
-import type { FormEvent } from "react";
 import toast from "react-hot-toast";
 import css from "./SearchBar.module.css";
 
@@ -29,14 +28,7 @@ export default function SearchBar({ onSubmit }: SearchBarProps) {
         >
           Powered by TMDB
         </a>
-        <form
-          className={css.form}
-          action={handleSubmit}
-          onSubmit={(event: FormEvent<HTMLFormElement>) => {
-            event.preventDefault();
-            handleSubmit(new FormData(event.currentTarget));
-          }}
-        >
+        <form className={css.form} action={handleSubmit}>
           <input
             className={css.input}
             type="text"

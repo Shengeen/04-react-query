@@ -1,5 +1,12 @@
 import axios from "axios";
-import type { TMDBResponse } from "../types/movie";
+import type { Movie } from "../types/movie";
+
+interface TMDBResponse {
+  page: number;
+  results: Movie[];
+  total_pages: number;
+  total_results: number;
+}
 
 const tmdbApi = axios.create({
   baseURL: "https://api.themoviedb.org/3",

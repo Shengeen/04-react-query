@@ -48,7 +48,6 @@ export default function App() {
       {isError && <ErrorMessage />}
       {data && data.results.length > 0 && (
         <>
-          <MovieGrid movies={data.results} onSelect={setSelectedMovie} />
           {data.total_pages > 1 && (
             <ReactPaginate
               pageCount={data.total_pages}
@@ -62,6 +61,7 @@ export default function App() {
               previousLabel="←"
             />
           )}
+          <MovieGrid movies={data.results} onSelect={setSelectedMovie} />
         </>
       )}
       {selectedMovie && (
